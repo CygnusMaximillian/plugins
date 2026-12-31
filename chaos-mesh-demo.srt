@@ -1,0 +1,88 @@
+1
+00:00:00,000 --> 00:00:03,600
+Chaos Mesh in Headlamp. Follow one checkout pod through a 60-second outage.
+
+2
+00:00:03,600 --> 00:00:06,720
+All three pods are ready in the mesh-demo namespace.
+
+3
+00:00:06,720 --> 00:00:10,720
+Open Chaos Mesh → Experiments in the sidebar.
+
+4
+00:00:10,720 --> 00:00:14,240
+The list already contains a schedule and a completed workflow.
+
+5
+00:00:14,240 --> 00:00:17,520
+Open worker-resilience to see which workload it targeted.
+
+6
+00:00:17,520 --> 00:00:21,520
+A 5-second warm-up ran before 15 seconds of CPU stress.
+
+7
+00:00:21,520 --> 00:00:25,440
+kubectl starts three faults. Headlamp watches the cluster for changes.
+
+8
+00:00:25,440 --> 00:00:29,760
+The list now shows a network delay, CPU stress and a pod failure.
+
+9
+00:00:29,760 --> 00:00:33,320
+checkout-outage targets one pod for 60 seconds.
+
+10
+00:00:33,320 --> 00:00:36,760
+The target record confirms one injection and zero recoveries.
+
+11
+00:00:36,760 --> 00:00:40,800
+The Applied event names the pod that received the fault.
+
+12
+00:00:40,800 --> 00:00:44,320
+During the outage, HTTP requests from the worker were refused.
+
+13
+00:00:44,320 --> 00:00:48,000
+34 seconds later  ·  Watch the phase as the 60-second fault expires.
+
+14
+00:00:48,000 --> 00:00:52,400
+The phase changes to Recovered without a page refresh.
+
+15
+00:00:52,400 --> 00:00:56,480
+The recovery event confirms that Chaos Mesh restored the same pod.
+
+16
+00:00:56,480 --> 00:01:01,200
+Follow the target link to inspect the checkout pod.
+
+17
+00:01:01,200 --> 00:01:04,400
+On the full pod page, find Chaos Mesh experiments.
+
+18
+00:01:04,400 --> 00:01:08,400
+Target record means Chaos Mesh recorded this pod in the outage.
+
+19
+00:01:08,400 --> 00:01:12,880
+Selector match means the nightly schedule could select this pod.
+
+20
+00:01:12,880 --> 00:01:17,560
+The nightly schedule would run a 10-second fault. It did not run here.
+
+21
+00:01:17,560 --> 00:01:21,040
+Back in the list, all three faults have recovered.
+
+22
+00:01:21,040 --> 00:01:26,440
+Checkout responded again. The worker saw HTTP 200 before, connection refused during the outage, and HTTP 200 after recovery.
+
